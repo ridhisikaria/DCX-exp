@@ -291,12 +291,12 @@
   <div class="stats-row">
     <div class="stat-card"><div class="num">2,940+</div><div class="label">Total Commits</div></div>
     <div class="stat-card"><div class="num">200+</div><div class="label">Issues Delivered</div></div>
-    <div class="stat-card"><div class="num">44</div><div class="label">Tech Docs</div></div>
+    <div class="stat-card"><div class="num">59+</div><div class="label">Tech Docs</div></div>
     <div class="stat-card"><div class="num">16</div><div class="label">Repos Contributed</div></div>
     <div class="stat-card"><div class="num">108k+</div><div class="label">Lines Added</div></div>
     <div class="stat-card"><div class="num">60+</div><div class="label">Prod Incidents</div></div>
     <div class="stat-card"><div class="num">43+</div><div class="label">PRs Authored</div></div>
-    <div class="stat-card"><div class="num">3+ yrs</div><div class="label">Feb '23 — Now</div></div>
+    <div class="stat-card"><div class="num">3.5+ yrs</div><div class="label">Feb '23 — Now</div></div>
   </div>
 </div>
 
@@ -389,7 +389,7 @@
     <li><span class="tag tag-feature">R&D</span> Performed R&D on the blockchain scanner microservice for better client experience; explored custom event smart contracts.</li>
   </ul>
 
-  <h3>Cycle 2: Apr '23 — Sep '23 <span class="period">(SDE, Data Platform)</span></h3>
+  <h3>Cycle 2: Apr '23 — Sep '23 <span class="period">(Intern → ASE, Data Platform)</span></h3>
   <ul class="achievement-list">
     <li><span class="tag tag-feature">Onboarding</span> Initiated & delivered DeFi protocol onboarding: <strong>UniswapV3</strong> (concentrated liquidity), <strong>UniswapV2</strong> (pair factory events), <strong>QLP farming/staking</strong>, <strong>ZKsync</strong> (L2 bridge), <strong>Ankr</strong> (liquid staking), <strong>Stader</strong> (validator delegation). Built <strong>Kafka</strong> event pipelines for smart contract event indexing with <strong>PostgreSQL</strong> storage. Set new benchmark for farming/staking with <strong>Python</strong> data cleanup scripting. <span class="rating rating-5">5/5 Mgr</span></li>
     <li><span class="tag tag-feature">Feature</span> Delisting Changes on admin backend — delivered ahead of schedule; identified corner cases; wrote QA test cases. <span class="rating rating-5">5/5 Mgr</span></li>
@@ -398,7 +398,7 @@
     <li><span class="tag tag-feature">Feature</span> Added <strong>ZKsync L2</strong> network support on blockchain scanner (<strong>Go</strong>) with EVM-compatible block polling; developed <strong>Ankr liquid staking</strong> rewards claim event tracking via smart contract ABI decoding and <strong>Kafka</strong> event publishing. <span class="rating rating-4">4/5 Mgr</span></li>
   </ul>
 
-  <h3>Cycle 3: Oct '23 — Mar '24 <span class="period">(SDE, Data Platform)</span></h3>
+  <h3>Cycle 3: Oct '23 — Mar '24 <span class="period">(ASE, Data Platform)</span></h3>
   <ul class="achievement-list">
     <li><span class="tag tag-cost">Cost Optimization</span> Revamped blockchain scanner microservice: <span class="metric-highlight">reduced RPC calls by 3x</span> per network; <span class="metric-highlight">optimized processor costs by 10x</span>. Integrated APIs, monitoring, admin access for new blockchain scanner. <span class="rating rating-4">4/5 Mgr</span></li>
     <li><span class="tag tag-reliability">Reliability</span> Implemented <strong>auto-healing</strong> across all data platform services (<strong>Node.js/TypeScript</strong>): <strong>Kafka consumer respawning</strong> on partition rebalance, <strong>Axios</strong> retry middleware with exponential backoff, <strong>OpenTelemetry</strong> tracer integration for distributed tracing, and <strong>Grafana</strong> dashboard-driven monitoring with custom alerting rules. <span class="rating rating-4">4/5 Mgr</span></li>
@@ -408,7 +408,7 @@
     <li><span class="tag tag-incident">Bug Fix</span> Resolved Bridge Token Depegging issue and incorrect boostApy production bug.</li>
   </ul>
 
-  <h3>Cycle 4: Apr '24 — Sep '24 <span class="period">(SDE, Blockchain Scanner & Gas Station Network)</span></h3>
+  <h3>Cycle 4: Apr '24 — Sep '24 <span class="period">(SDE-1, Blockchain Scanner & Gas Station Network)</span></h3>
   <ul class="achievement-list">
     <li><span class="tag tag-feature">Solana</span> Expanded Solana on blockchain scanner (<strong>Go</strong>): built swap pair filtering for <strong>Orca & Radium DEX</strong> programs using <strong>Borsh deserialization</strong>; decoded Solana instructions for token price estimation via custom Go parsers; zero-error onboarding with <strong>Token 2022</strong> standard support. <span class="rating rating-4">4/5 Mgr</span></li>
     <li><span class="tag tag-reliability">Reliability</span> Blockchain scanner reliability overhaul (<strong>Go</strong>): RCA & fixed Solana missed blocks via <strong>SQS consumer offset</strong> management and <strong>RPC/dRPC node</strong> fallback; removed blockchain interaction layer dependency by implementing <strong>direct JSON-RPC client</strong> with connection pooling; refactored COSMOS module for <strong>Tendermint RPC</strong> direct calls. <span class="metric-highlight">Reduced errors to near-zero.</span> <span class="rating rating-4">4/5 Mgr</span></li>
@@ -418,7 +418,7 @@
     <li><span class="tag tag-mentoring">Learning</span> <strong>OpenTelemetry (OTEL)</strong> integration support for distributed tracing across microservice call chains; POC for on-chain blockchain scanner calls via <strong>Ethereum JSON-RPC</strong>; explored extensive <strong>Go</strong> libraries (<code>go.opentelemetry.io/otel</code>, <code>go-ethereum</code>, <code>testify/mock</code>, <code>gomock</code>). <span class="rating rating-5">5/5 Mgr</span></li>
   </ul>
 
-  <h3>Cycle 5: Oct '24 — Mar '25 <span class="period">(SDE, Platform)</span></h3>
+  <h3>Cycle 5: Oct '24 — Mar '25 <span class="period">(SDE-1, Platform)</span></h3>
   <ul class="achievement-list">
     <li><span class="tag tag-arch">Architecture</span> <strong>Gas Station Network V2 production deployment & 100% adoption.</strong> <span class="metric-highlight">50% reduced service latency</span> (150% of planned SLO). Deprecated V1.</li>
     <li><span class="tag tag-feature">Automation</span> Token Auto Listing/Delisting automation (<strong>Go/Node.js</strong>) using <strong>DynamoDB</strong> config state, <strong>Kafka</strong> event triggers, and <strong>Redis</strong> cache invalidation — high-volume listing within minutes. Kill switch via <strong>DynamoDB conditional writes</strong> + <strong>SNS fan-out</strong> <span class="metric-highlight">critical during pump.fun incident</span>. <strong>REST API</strong> for audit logs with <strong>PostgreSQL</strong> write-ahead logging.</li>
@@ -432,7 +432,7 @@
     <li><span class="tag tag-arch">Gas Station Network V2 PRs</span> Authored 12+ Gas Station Network PRs: WhitelistedTokens migration, API integration, caching for wallet addresses and blockchain interaction layer, SVM rent case, native deposition fee, user export private key check, response structure refactoring.</li>
   </ul>
 
-  <h3>Cycle 6: Apr '25 — Oct '25 <span class="period">(SSE-1, Platform) | Self: 4.2/5 | Manager: 3.95/5</span></h3>
+  <h3>Cycle 6: Apr '25 — Oct '25 <span class="period">(SDE-1, Platform) | Self: 4.2/5 | Manager: 3.95/5</span></h3>
   <ul class="achievement-list">
     <li><span class="tag tag-arch">Architecture</span> <strong>Config-based blockchain scanner redesign</strong> (<strong>Go</strong>) — designed LLD with <strong>YAML-driven configuration</strong> for per-network deployment isolation. Dense/unstable networks now poll and process independently via <strong>separate goroutine pools</strong> with configurable concurrency limits, <strong>Redis</strong>-backed checkpoint state, and independent <strong>Kafka producer</strong> topics per chain. <span class="metric-highlight">100% test coverage</span> for blockchain scanner using <strong>Go table-driven tests</strong> and <strong>mock interfaces</strong>. <span class="rating rating-5">5/5 Self | 4/5 Mgr</span></li>
     <li><span class="tag tag-cost">Cost Optimization</span> <strong>Blockchain Interaction Layer Resource Optimization</strong> (<strong>Go/Node.js</strong>) — <span class="metric-highlight">~50% reduction in CPU utilization</span> and memory allocation through <strong>HTTP connection pooling</strong> (transport-level keep-alive tuning), <strong>goroutine lifecycle management</strong> (bounded worker pools with <code>sync.WaitGroup</code>), and <strong>JSON-RPC request deduplication</strong> (in-flight request coalescing) — measurable cost savings based on txn traffic per network. <span class="rating rating-5">5/5 Self | 4/5 Mgr</span></li>
@@ -449,7 +449,7 @@
     <li><span class="tag tag-security">Security</span> Fixed <strong>50+ Snyk/ESLint</strong> vulnerabilities across multiple <strong>Node.js/TypeScript</strong> services — addressed dependency CVEs, prototype pollution risks, and unvalidated input paths. Integrated <strong>SonarQube</strong> for automated test coverage gating in CI/CD pipelines with minimum 80% threshold enforcement.</li>
   </ul>
 
-  <h3>Cycle 7: Oct '25 — Mar '26 <span class="period">(SSE-1, Platform — Current)</span></h3>
+  <h3>Cycle 7: Oct '25 — Mar '26 <span class="period">(SSE-1, Platform)</span></h3>
   <ul class="achievement-list">
     <li><span class="tag tag-arch">System Design</span> <strong>Automated System Health Banner (HUD)</strong>: designed scalable architecture for automated user notifications on system/network degradation. End-to-end with Redis, Kafka, SQS, Cron jobs. Authored detailed TRDs & POCs on 4 fronts. Reviewed & acknowledged by staff engineers and managers.</li>
     <li><span class="tag tag-arch">Hackathon</span> <strong>Agentic Wallets (CoinDCX Unleashed '26)</strong>: authored Technical Requirements Document covering 4-tier agent hierarchy (orchestrator → strategy → execution → monitoring agents), 15-state trade lifecycle with <strong>finite state machine</strong> design, <strong>PostgreSQL</strong>-backed state persistence, <strong>Kafka</strong> event-driven transitions, and <strong>Redis</strong> for real-time agent state caching.</li>
@@ -461,6 +461,19 @@
     <li><span class="tag tag-feature">HyperEVM</span> Deployed and validated <strong>HyperEVM</strong> (Hyperliquid L1) chain across blockchain scanner, blockchain interaction layer, DApp integration, and gas station network — configured <strong>JSON-RPC endpoints</strong>, <strong>chain ID mapping</strong>, and <strong>EIP-1559</strong> gas parameters. Identified Gluex aggregator API as root cause for HyperEVM order failures via <strong>Datadog distributed trace</strong> analysis. Activated base/stable tokens with <strong>PostgreSQL</strong> token registry updates for testnet validation.</li>
     <li><span class="tag tag-mentoring">Production Ops</span> Coordinated deployments across <span class="metric-highlight">6+ services simultaneously</span> via coordinated change management rollouts; managed vulnerability fixes unblocking team deployments. Deployed Gas Station Network V2 on production with new logger packages.</li>
   </ul>
+
+  <h3>Cycle 8: Apr '26 — Present <span class="period">(SSE-1, Platform — Current)</span></h3>
+  <ul class="achievement-list">
+    <li><span class="tag tag-security">Security</span> Executed the security rotation of <span class="metric-highlight">1,850 web3 wallets</span> (Oct '26).</li>
+    <li><span class="tag tag-feature">Chain Onboarding</span> Owned <strong>Robinhood Chain</strong> onboarding from planning through GTM and post-launch across many services and teams (WEB3-531 → WEB3-582 ×12 → CMR-2957); restored lost network-onboarding SOPs, wrote the Confluence plan with security walkthrough, and packaged it as a reusable <strong>Cursor skill</strong>. Stayed through post-GTM gas/lag fixes.</li>
+    <li><span class="tag tag-feature">Chain Deprecation</span> Re-established chain deprecation SOPs (zkEVM), documented the plan and tech debts for future deprecations, and followed through with QA on portfolio updates.</li>
+    <li><span class="tag tag-arch">BFF / API</span> Built <strong>BFF</strong> to Backend APIs with <strong>per-userID rate limiting</strong> for app-adoption; pushed legacy pricing deprecation toward price-portal.</li>
+    <li><span class="tag tag-security">Secrets / ESO</span> Drove the secrets-library and <strong>External Secrets Operator (ESO) cleanup</strong> across <span class="metric-highlight">~38 DeFi services</span> in batches of 5 with platform sanity checks. After auth 422/500 errors, coordinated the rollback, reproduced the issue in staging, inventoried colliding <code>APP_SECRET_MAPPING</code> keys and authored the RCA.</li>
+    <li><span class="tag tag-arch">System Design</span> Completed the code implementation of the <strong>Automated System Health Banner</strong> architecture with observable alerts and tests.</li>
+    <li><span class="tag tag-cost">Reliability</span> <span class="metric-highlight">Data-Valkey memory 76% → 36%</span> (PoC, runbook, fix); Kafka consumer-lag and disk RCA with EOL/upgrade risk; platform alert reconfiguration and noisy-monitor hygiene; Aurora batch-processing mitigation (WEB3-398 / CMR-2703) with escalation when CPU/DB charts did not move.</li>
+    <li><span class="tag tag-mentoring">Other Development</span> Built <strong>Agentic DeFi Wallets</strong> (multi-layer agent architecture) for CoinDCX Unleashed '26.</li>
+    <li><span class="tag tag-mentoring">Mentoring</span> Mentored SDE1s through code reviews and service-level updates; onboarded an SDE2 (org/team onboarding, vulnerability fixes); onboarded devs to on-call practices and alerts.</li>
+  </ul>
 </div>
 
 <!-- ==================== RESUME TAB ==================== -->
@@ -471,9 +484,9 @@
     <h3>Cost Optimization & Efficiency</h3>
     <ul>
       <li>Achieved <strong>$4k+ reduction in AWS logs costs</strong> (Phase 1) by designing structured JSON logging schema with standardized error codes, log-level routing, and context propagation — adopted by all Go microservices across the platform.</li>
-      <li>Revamped the blockchain scanner microservice processor, achieving a <strong>10x cost reduction</strong> and <strong>3x reduction in RPC calls</strong> per network by optimizing Kafka consumer batching, PostgreSQL bulk upserts, and Redis caching layers.</li>
+      <li>Revamped a blockchain transaction poller and processor-service architecture into a high-throughput event ingestion pipeline with config-driven per-instance isolation (<strong>Go, DynamoDB, MongoDB, Redis, Kafka, SQS</strong>), delivering <span class="m">10x processor cost reduction</span> and <span class="m">3x external API call savings</span> via <strong>Kafka</strong> consumer batching.</li>
       <li>Delivered Gas Station Network V2 system with <strong>50% reduced service latency</strong> (150% of planned SLO target), now at 100% adoption. Built with Go, PostgreSQL, Redis multi-layer caching, and SQS-based async processing.</li>
-      <li>Optimized the blockchain interaction layer resources achieving <strong>~50% reduction in CPU utilization</strong> and memory allocation through connection pooling, goroutine management, and RPC request deduplication based on per-network txn traffic.</li>
+      <li>Reduced <strong><span class="m">~50% CPU utilization</span></strong> on the HTTP-RPC service through connection pooling, goroutine optimization, and request coalescing with <strong>OpenTelemetry</strong> distributed tracing.</li>
       <li>Reduced provider timeouts in the blockchain interaction layer for Ethereum JSON-RPC calls; resolved frequent 5xx errors for EVM order execution improving platform SLAs.</li>
     </ul>
   </div>
@@ -498,8 +511,20 @@
       <li>Expanded Solana (SVM) support on the blockchain scanner microservice: Jupiter/Orca/Radium swap pair filtering, Solana instruction decoding via custom Go parsers, zero-error token onboarding.</li>
       <li>Delivered <strong>35 SP app-chain epic</strong>: SVM transaction orchestration in the intent resolver microservice, DTN signatures (EIP-712/191), ULL event parsing via Kafka consumers, off-chain intent resolution — zero reported bugs.</li>
       <li>Onboarded 6+ DeFi protocols (UniswapV3, V2, QLP, ZKsync, Ankr, Stader), APTOS new fungible token standard, and EVM networks with smart contract event indexing.</li>
-      <li>Designed reusable <strong>Decoder/Encoder module</strong> in the intent resolver microservice (Go) for on-chain and off-chain intents using interface-driven design, preventing code duplication across 3 downstream microservices.</li>
+      <li>Delivered a cross-service epic with <strong>zero post-deployment bugs</strong> &mdash; designed reusable serialization/deserialization module in <strong>Go</strong> for interface-driven abstractions, eliminating duplicate logic across 3 downstream services.</li>
       <li>Enabled HyperEVM chain support across blockchain scanner, blockchain interaction layer, DApp integration, and Gas Station Network microservices with HyperScan REST API integration for dynamic gas price estimation.</li>
+    </ul>
+  </div>
+
+  <div class="resume-section">
+    <h3>2026: Blockchain and App-Platform, Security & Other Development Experiences</h3>
+    <ul>
+      <li>Executed the security rotation of <strong>1,850 web3 wallets</strong> (Oct 2026).</li>
+      <li>Owned <strong>Robinhood Chain</strong> onboarding across many services and teams, from planning to GTM and post-launch; ensured seamless blockchain onboarding and deprecations with future references for network lifecycle SOPs and reusable <strong>Cursor</strong> skills.</li>
+      <li>Built <strong>BFF</strong> to Backend APIs with <strong>per-userID rate limiting</strong> for app-adoption.</li>
+      <li>Drove the secrets-library and External Secrets Operator (ESO) cleanup across <strong>~38 DeFi services</strong> (batches of 5); led rollback, staging reproduction and RCA after an auth incident.</li>
+      <li>Cut Data-Valkey memory <strong>76% → 36%</strong>; authored the Kafka consumer-lag and disk RCA; shipped an Aurora batch-processing mitigation and escalated with a plan when metrics showed it was insufficient.</li>
+      <li>Built <strong>Agentic DeFi Wallets</strong> (multi-layer agent architecture) for CoinDCX Unleashed '26.</li>
     </ul>
   </div>
 
@@ -527,16 +552,16 @@
   <div class="resume-section">
     <h3>Leadership, Mentoring & Documentation</h3>
     <ul>
-      <li>Authored <strong>44 technical documents</strong> spanning TRDs, RCAs, API contracts, POCs, Kafka event schemas, and microservice onboarding guides.</li>
+      <li>Authored <strong>59+ technical documents</strong> spanning TRDs, RCAs, API contracts, POCs, Kafka event schemas, and microservice onboarding guides.</li>
       <li>Authored/shepherded <strong>43+ Pull Requests across 12 repositories</strong> spanning Go, Node.js/TypeScript, and Java codebases.</li>
       <li>Completed <strong>11 technical spikes</strong>: Gas Station Network refactoring, blockchain scanner reliability, intent resolver SVM integration, structured logging, Solana pricing, protocol exploration.</li>
-      <li>Resolved <strong>50 bugs (34 closed)</strong> including 12 P0 and 29 P1 issues across microservices built on Go, Node.js, PostgreSQL, Redis, Kafka, and DynamoDB.</li>
+      <li>Resolved <strong>52 bugs (34 closed)</strong> including 11 P0 and 29 P1 issues across microservices built on Go, Node.js, PostgreSQL, Redis, Kafka, and DynamoDB.</li>
       <li>Mentored team members on blockchain scanner & Gas Station Network microservices with clean handover documentation, Grafana dashboard setup guides, and Kafka topic schemas.</li>
       <li>Led design review calls, organized KT sessions (architecture walkthroughs, <strong>Kafka topic schemas</strong>, <strong>API contract reviews</strong>), and drove cross-functional alignment with QA, Product, and DevOps teams on <strong>CI/CD deployment pipelines</strong>, <strong>Kubernetes</strong> infrastructure, and <strong>Grafana/Datadog</strong> observability setup.</li>
       <li>Conducted SDE-3 interviews with <strong>100% feedback submitted within 24 hours</strong> (against 48-hour SLA).</li>
       <li>Maintained <strong>93% office attendance (4+ days/week)</strong> vs 2-3 expected; delivered <strong>9/10 stories on communicated timeline</strong>.</li>
       <li>Contributed <strong>2,940+ commits across 16 repositories</strong> (108K+ lines added, 71K removed) spanning Go, Node.js/TypeScript, Java, and Solidity — backed by PostgreSQL, MongoDB, DynamoDB, Redis, Kafka, SQS/SNS, and Grafana/Datadog observability.</li>
-      <li>Progressed from Intern to Senior Software Engineer - 1 in 3 years with consistently high performance ratings (overall 3.95-4.2/5 manager ratings).</li>
+      <li>Progressed from Intern to Senior Software Engineer - 1 in under 3 years (Intern → ASE → SDE-1 → SSE-1), with scope growing from single services to multi-team platform launches.</li>
     </ul>
   </div>
 </div>
@@ -640,13 +665,13 @@
       <span class="count">11 achievements</span>
     </div>
     <ul class="achievement-list">
-      <li><span class="tag tag-mentoring">Docs</span> 44 technical documents: TRDs, RCAs, API contracts, POCs, event schemas, onboarding guides (2023-2026)</li>
+      <li><span class="tag tag-mentoring">Docs</span> 59+ technical documents: TRDs, RCAs, API contracts, POCs, event schemas, onboarding guides (2023-2026)</li>
       <li><span class="tag tag-mentoring">PRs</span> 43+ PRs authored/shepherded across 12 repos , coordinated reviews via engineering PR review channels</li>
       <li><span class="tag tag-mentoring">Spikes</span> 11 technical spikes completed: gas station network refactoring, blockchain scanner reliability, intent resolver SVM integration, logs structuring, Solana pricing, DeFi protocol exploration (2023-2026)</li>
       <li><span class="tag tag-mentoring">Mentoring</span> Mentored team on blockchain scanner & gas station network; clean service handovers; deployment PRs used as reference (Apr '25)</li>
       <li><span class="tag tag-mentoring">Design Reviews</span> Led design review calls, KT sessions (US Stocks, gas station network, blockchain scanner), cross-functional alignment with QA, Product, DevOps (Oct '25 - Mar '26)</li>
       <li><span class="tag tag-mentoring">Common Libs</span> Led common logger & secret management library rollout across 6+ services; coordinated with DevOps for infra branch access; workshop sessions for Node.js teams</li>
-      <li><span class="tag tag-mentoring">Career</span> Intern → SDE → Senior Software Engineer - 1 in 3 years (Feb '23 - present)</li>
+      <li><span class="tag tag-mentoring">Career</span> Intern (Feb '23) → ASE (May '23) → SDE-1 (Apr '24) → SSE-1 (Oct '25): under 3 years to Senior</li>
       <li><span class="tag tag-mentoring">Learning</span> Go libraries (otel, blockchain, mocktesting), software design patterns, Solidity, web3 training (continuous)</li>
       <li><span class="tag tag-mentoring">SOPs</span> Authored fund migration SOPs, incident response documentation, deployment plans (Oct '24)</li>
       <li><span class="tag tag-mentoring">Tooling</span> Championed developer productivity tooling adoption in team; trained teammates on efficient debugging and code generation workflows (Oct '25)</li>
@@ -734,8 +759,8 @@
   <div class="top10-card">
     <div class="top10-rank">#10</div>
     <div class="top10-body">
-      <h4>Career Growth: Intern to Senior Software Engineer in 3 Years</h4>
-      <p>Progressed from Intern (Feb '23) to Senior Software Engineer - 1 while contributing <strong>2,940+ commits across 16 repositories</strong> (108K+ lines added) in <strong>Go, Node.js/TypeScript, Java, and Solidity</strong>. Built and maintained microservices backed by <strong>PostgreSQL, MongoDB, DynamoDB, Redis, Kafka, SQS/SNS</strong> with <strong>Grafana/Datadog/CloudWatch</strong> observability. Authored <strong>44 technical documents</strong> (TRDs, RCAs, API contracts, Kafka event schemas), responded to <strong>60+ production incidents</strong>, and delivered <strong>200+ tracked issues</strong>. Demonstrated ownership across the full software lifecycle — architecture design, implementation, testing (Go table-driven tests, mock interfaces), deployment (coordinated production rollouts), monitoring, and incident response.</p>
+      <h4>Career Growth: Intern to Senior Software Engineer in Under 3 Years</h4>
+      <p>Progressed from Intern (Feb '23) through ASE and SDE-1 to Senior Software Engineer - 1 (Oct '25) while contributing <strong>2,940+ commits across 16 repositories</strong> (108K+ lines added) in <strong>Go, Node.js/TypeScript, Java, and Solidity</strong>. Built and maintained microservices backed by <strong>PostgreSQL, MongoDB, DynamoDB, Redis, Kafka, SQS/SNS</strong> with <strong>Grafana/Datadog/CloudWatch</strong> observability. Authored <strong>59+ technical documents</strong> (TRDs, RCAs, API contracts, Kafka event schemas), responded to <strong>60+ production incidents</strong>, and delivered <strong>200+ tracked issues</strong>. Demonstrated ownership across the full software lifecycle — architecture design, implementation, testing (Go table-driven tests, mock interfaces), deployment (coordinated production rollouts), monitoring, and incident response.</p>
     </div>
   </div>
 </div>
@@ -770,20 +795,21 @@
     <h3>Reliability &amp; Incident Response</h3>
     <ul class="oneliner-list">
       <li>Responded to <span class="ol-metric">60+ production incidents</span> with <span class="ol-metric">&lt;0 min MTTA/MTTR</span> and highest CRT volume (<span class="ol-metric">18 tickets</span>); authored <span class="ol-metric">7+ RCAs</span> (SEV-0 blockchain scanner panic, AWS VPC CNI crash, Solana swap failures); implemented auto-healing, panic recovery, and proactive monitoring across all platform services.</li>
+      <li>Executed the security rotation of <span class="ol-metric">1,850 web3 wallets</span> (Oct '26); drove the ESO/secrets cleanup across <span class="ol-metric">~38 services</span> and cut Data-Valkey memory <span class="ol-metric">76% → 36%</span>.</li>
     </ul>
   </div>
 
   <div class="oneliner-group">
     <h3>Quality &amp; Engineering Excellence</h3>
     <ul class="oneliner-list">
-      <li>Consistently exceeded team's 95% target &mdash; <span class="ol-metric">98% Type 2 txn</span>, <span class="ol-metric">100% blockchain scanner</span>, <span class="ol-metric">97% intent resolver coverage</span>; shipped common logger &amp; secret management libraries org-wide in 2 days; resolved <span class="ol-metric">50 bugs (12 P0, 29 P1)</span> and <span class="ol-metric">50+ Snyk vulnerabilities</span> with Sonar enforcement.</li>
+      <li>Consistently exceeded team's 95% target &mdash; <span class="ol-metric">98% Type 2 txn</span>, <span class="ol-metric">100% blockchain scanner</span>, <span class="ol-metric">97% intent resolver coverage</span>; shipped common logger &amp; secret management libraries org-wide in 2 days; resolved <span class="ol-metric">52 bugs (11 P0, 29 P1)</span> and <span class="ol-metric">50+ Snyk vulnerabilities</span> with Sonar enforcement.</li>
     </ul>
   </div>
 
   <div class="oneliner-group">
     <h3>Leadership &amp; Impact</h3>
     <ul class="oneliner-list">
-      <li><span class="ol-metric">2,940+ commits</span> across 16 repos (<span class="ol-metric">108K+ lines</span>) in Go, Node.js, Java, Solidity backed by PostgreSQL, MongoDB, DynamoDB, Redis, Kafka, SQS/SNS; <span class="ol-metric">44 docs</span>, <span class="ol-metric">43+ PRs</span>, <span class="ol-metric">11 spikes</span>; Intern to SSE-1 in 3 years (<span class="ol-metric">3.95&ndash;4.2/5</span>); <span class="ol-metric">93% attendance</span>, <span class="ol-metric">100% interview feedback within 24hrs</span>.</li>
+      <li><span class="ol-metric">2,940+ commits</span> across 16 repos (<span class="ol-metric">108K+ lines</span>) in Go, Node.js, Java, Solidity backed by PostgreSQL, MongoDB, DynamoDB, Redis, Kafka, SQS/SNS; <span class="ol-metric">59+ docs</span>, <span class="ol-metric">43+ PRs</span>, <span class="ol-metric">11 spikes</span>; Intern to SSE-1 in 3 years (<span class="ol-metric">3.95&ndash;4.2/5</span>); <span class="ol-metric">93% attendance</span>, <span class="ol-metric">100% interview feedback within 24hrs</span>.</li>
     </ul>
   </div>
 </div>
@@ -896,7 +922,7 @@ new Chart(document.getElementById('chartImpact'), {
     labels: ['RPC Calls\nReduction', 'Processor Cost\nReduction', 'Service Latency\nReduction', 'CPU Utilization\nReduction', 'AWS Logs Cost\nSaved ($K)', 'CRT Tickets\nResolved', 'Technical\nDocs Authored'],
     datasets: [{
       label: 'Impact Value',
-      data: [3, 10, 50, 50, 4, 18, 44],
+      data: [3, 10, 50, 50, 4, 18, 59],
       backgroundColor: [chartColors.accent5, chartColors.accent2, chartColors.accent, chartColors.teal, chartColors.accent3, chartColors.accent4, chartColors.accent6],
       borderRadius: 6,
     }]
@@ -1077,10 +1103,10 @@ new Chart(document.getElementById('chartSpikesRCAs'), {
 new Chart(document.getElementById('chartBugPriority'), {
   type: 'doughnut',
   data: {
-    labels: ['P0 (12)', 'P1 (29)', 'P2 (6)', 'P3 (3)'],
+    labels: ['P0 (11)', 'P1 (29)', 'P2/P3 (12)'],
     datasets: [{
-      data: [12, 29, 6, 3],
-      backgroundColor: [chartColors.accent4, chartColors.accent3, chartColors.accent5, chartColors.accent2],
+      data: [11, 29, 12],
+      backgroundColor: [chartColors.accent4, chartColors.accent3, chartColors.accent5],
       borderWidth: 0,
     }]
   },
@@ -1113,16 +1139,16 @@ new Chart(document.getElementById('chartLOCByYear'), {
 new Chart(document.getElementById('chartCareer'), {
   type: 'line',
   data: {
-    labels: ['Feb \'23', 'Jun \'23', 'Oct \'23', 'Apr \'24', 'Oct \'24', 'Apr \'25', 'Oct \'25', 'Apr \'26'],
+    labels: ['Feb \'23', 'Jun \'23', 'Oct \'23', 'Apr \'24', 'Oct \'24', 'Apr \'25', 'Oct \'25', 'Apr \'26', 'Oct \'26'],
     datasets: [{
       label: 'Career Level',
-      data: [1, 2, 2, 2, 2, 3, 3, 3],
+      data: [1, 2, 2, 3, 3, 3, 4, 4, 4],
       borderColor: chartColors.accent,
       backgroundColor: chartColors.accent,
       stepped: true,
       fill: false,
       pointRadius: 6,
-      pointBackgroundColor: [chartColors.accent3, chartColors.accent2, chartColors.accent2, chartColors.accent2, chartColors.accent2, chartColors.accent, chartColors.accent, chartColors.accent],
+      pointBackgroundColor: [chartColors.accent3, chartColors.accent2, chartColors.accent2, chartColors.accent5, chartColors.accent5, chartColors.accent5, chartColors.accent, chartColors.accent, chartColors.accent],
     }]
   },
   options: {
@@ -1131,7 +1157,7 @@ new Chart(document.getElementById('chartCareer'), {
       tooltip: {
         callbacks: {
           label: function(ctx) {
-            const roles = ['','Intern','SDE','SSE-1'];
+            const roles = ['','Intern','ASE','SDE-1','SSE-1'];
             return roles[ctx.raw] || '';
           }
         }
@@ -1139,11 +1165,11 @@ new Chart(document.getElementById('chartCareer'), {
     },
     scales: {
       y: {
-        min: 0, max: 4,
+        min: 0, max: 5,
         ticks: {
           stepSize: 1,
           callback: function(v) {
-            return ['','Intern','SDE','SSE-1',''][v] || '';
+            return ['','Intern','ASE','SDE-1','SSE-1',''][v] || '';
           }
         },
         grid: { color: gridColor }
