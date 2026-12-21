@@ -332,6 +332,7 @@
     <div class="chart-card">
       <h4>Key Quantified Impact Metrics</h4>
       <canvas id="chartImpact"></canvas>
+      <div style="font-size:10.5px;color:#8b92a8;margin-top:8px;line-height:1.4">Backed by Confluence/Jira: processor scaling cut (WEB3-690), RPC-call reduction (PT-78), logs-cost TRD, 59+ authored Confluence pages. Hover bars for detail.</div>
     </div>
     <div class="chart-card">
       <h4>Services Touched Per Review Cycle</h4>
@@ -364,10 +365,12 @@
     <div class="chart-card">
       <h4>Spikes & RCAs Delivered</h4>
       <canvas id="chartSpikesRCAs"></canvas>
+      <div style="font-size:10.5px;color:#8b92a8;margin-top:8px;line-height:1.4">Jira: 12 spikes assigned, 11 Spike_Success, 1 cancelled. RCAs: 7 incidents (+1 TLDR variant page).</div>
     </div>
     <div class="chart-card">
       <h4>Bug Resolution by Priority</h4>
       <canvas id="chartBugPriority"></canvas>
+      <div style="font-size:10.5px;color:#8b92a8;margin-top:8px;line-height:1.4">Jira (assignee, resolved bugs): P1 = 29, P0 = 11, P2 + P3 = 12.</div>
     </div>
     <div class="chart-card">
       <h4>Lines of Code by Year (All Repos)</h4>
@@ -987,7 +990,7 @@ new Chart(document.getElementById('chartDocsCat'), {
   data: {
     labels: ['TRDs & Design Docs', 'RCAs & Incident Reports', 'API Contracts & Schemas', 'Event Schemas & Data', 'POCs & Exploration', 'Onboarding Guides', 'Service Docs'],
     datasets: [{
-      data: [6, 6, 5, 8, 5, 4, 10],
+      data: [6, 8, 5, 8, 5, 4, 10],
       backgroundColor: [chartColors.accent, chartColors.accent4, chartColors.accent5, chartColors.accent2, chartColors.accent3, chartColors.accent6, chartColors.teal],
       borderWidth: 0,
     }]
@@ -1178,6 +1181,24 @@ new Chart(document.getElementById('chartCareer'), {
     }
   }
 });
+
+/* Chart tooltips backed by Confluence/Jira analysis */
+(function(){
+  const wrap=s=>(s.match(/.{1,54}(\s|$)/g)||[s]).map(x=>x.trim());
+  const notes={
+    'chartImpact':['PT-78: RPC calls reduced up to 15x on chain paths','WEB3-690: processor min 40→5, max 60→12 (HPA tuning)','RCAs on RPC/signing latency (e.g. token-account lookups)','Aurora / pool-election CPU RCA + mitigations; resource restructure TRD','Logs structuring / cost optimisation TRD (~40% target)','On-call and CRT-linked resolutions','59+ Confluence pages authored (API contracts, runbooks, TRDs, LLDs)'],
+    'chartBugPriority':['Resolved P0 bugs (Jira, assignee)','Resolved P1 bugs (Jira, exact)','P2 + P3 combined (Jira)'],
+    'chartSpikesRCAs':['12 spikes assigned to you (Jira)','11 in Spike_Success, 1 cancelled','7 incident RCAs: Auth 422/500, Aurora CPU, scanner-poller panic, signing outage, Solana swap latency, Sprint 80 order failures, Jupiter QuickSwap (+1 TLDR variant page)','Logs optimisation, scanner reliability, GSN v2, CereBRO, Global Futures market session, System Health HUD','EVM network onboarding, network deprecation, Redis cleanup ops']
+  };
+  Object.keys(notes).forEach(id=>{
+    const ch=Chart.getChart(id); if(!ch) return;
+    const p=ch.options.plugins=ch.options.plugins||{};
+    const tt=p.tooltip=p.tooltip||{}; const cb=tt.callbacks=tt.callbacks||{};
+    cb.afterLabel=ctx=>wrap(notes[id][ctx.dataIndex]||'');
+    ch.update();
+  });
+})();
+
 </script>
 
 </body>
