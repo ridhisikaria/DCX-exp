@@ -8,7 +8,7 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
   :root {
-    --bg: #0f1012; --surface: #181b25; --card: #1e2230; --border: #2a2f40;
+    --bg: #0f1117; --surface: #181b25; --card: #1e2230; --border: #2a2f40;
     --text: #e1e4ec; --muted: #8b92a8;
     --accent: #6c5ce7; --accent2: #00b894; --accent3: #fdcb6e;
     --accent4: #e17055; --accent5: #74b9ff; --accent6: #a29bfe;
@@ -29,6 +29,8 @@
     display: inline-block; background: var(--accent); color: #fff;
     padding: 3px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; margin-top: 10px;
   }
+  .header .alink { display: inline-block; margin-top: 12px; color: var(--accent5); font-size: 0.85rem; font-weight: 600; text-decoration: none; border-bottom: 1px dashed var(--accent5); }
+  .header .alink:hover { color: #fff; border-bottom-color: #fff; }
   .kpi-row {
     display: flex; justify-content: center; gap: 20px; margin-top: 24px; flex-wrap: wrap;
   }
@@ -82,6 +84,7 @@
   <h1>Ridhi Sikaria</h1>
   <div class="sub">CoinDCX &middot; DeFi Engineering</div>
   <div class="badge">Senior Software Engineer - 1</div>
+  <div><a class="alink" href="https://ridhisikaria.github.io/DCX-exp/dcx-experience/ridhi-achievements-2023-2026.html" target="_blank" rel="noopener">View detailed achievements 2023&ndash;2026 &rarr;</a></div>
   <div class="kpi-row">
     <div class="kpi"><div class="v">2,940+</div><div class="l">Commits</div></div>
     <div class="kpi"><div class="v">108K+</div><div class="l">Lines Added</div></div>
@@ -173,11 +176,11 @@
   <div class="section-title">Metrics &amp; Visualizations</div>
 
   <div class="charts">
-    <div class="ch"><h4>Key Impact Metrics</h4><canvas id="c5"></canvas></div>
+    <div class="ch"><h4>Key Impact Metrics</h4><canvas id="c5"></canvas><div style="font-size:10.5px;color:#8b92a8;margin-top:8px;line-height:1.4">Backed by Confluence/Jira: processor scaling cut (WEB3-690), RPC-call reduction (PT-78), logs-cost TRD, 59+ authored Confluence pages. Hover bars for detail.</div></div>
     <div class="ch"><h4>Career Progression</h4><canvas id="c7"></canvas></div>
     <div class="ch"><h4>Issues by Year &amp; Type</h4><canvas id="c9"></canvas></div>
-    <div class="ch"><h4>Bug Resolution by Priority</h4><canvas id="c10"></canvas></div>
-    <div class="ch"><h4>Spikes &amp; RCAs Delivered</h4><canvas id="c11"></canvas></div>
+    <div class="ch"><h4>Bug Resolution by Priority</h4><canvas id="c10"></canvas><div style="font-size:10.5px;color:#8b92a8;margin-top:8px;line-height:1.4">Jira (assignee, resolved bugs): P1 = 29, P0 = 11, P2 + P3 = 12.</div></div>
+    <div class="ch"><h4>Spikes &amp; RCAs Delivered</h4><canvas id="c11"></canvas><div style="font-size:10.5px;color:#8b92a8;margin-top:8px;line-height:1.4">Jira: 12 spikes assigned, 11 Spike_Success, 1 cancelled. RCAs: 7 incidents (+1 TLDR variant page).</div></div>
     <div class="ch"><h4>Languages &amp; Tech Stack (by Repos)</h4><canvas id="cLang"></canvas></div>
   </div>
 
@@ -203,6 +206,24 @@ new Chart(document.getElementById('c10'),{type:'doughnut',data:{labels:['P0 (11)
 new Chart(document.getElementById('c11'),{type:'bar',data:{labels:['Spikes\nCompleted','Spikes\nSuccessful','RCAs\nAuthored','TRDs\nAuthored','SOPs\nWritten'],datasets:[{data:[12,11,7,6,3],backgroundColor:[C.a5,C.a2,C.a4,C.a,C.a3],borderRadius:6}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:gc},ticks:{stepSize:2}},x:{grid:{display:false}}}}});
 
 new Chart(document.getElementById('cLang'),{type:'bar',data:{labels:['Go','Node.js/TS','Java','Solidity','Python'],datasets:[{label:'Repos',data:[10,5,3,1,1],backgroundColor:C.a5,borderRadius:4}]},options:{indexAxis:'y',plugins:{legend:{display:false},subtitle:{display:true,text:'Key Tech: PostgreSQL · Redis · Kafka · SQS/SNS · DynamoDB · MongoDB · Grafana · Datadog · Docker · K8s · SonarQube',color:tc,font:{size:10,style:'italic'},padding:{bottom:4}}},scales:{x:{grid:{color:gc}},y:{grid:{display:false}}}}});
+
+
+/* Chart tooltips backed by Confluence/Jira analysis */
+(function(){
+  const wrap=s=>(s.match(/.{1,54}(\s|$)/g)||[s]).map(x=>x.trim());
+  const notes={
+    'c5':['PT-78: RPC calls reduced up to 15x on chain paths','WEB3-690: processor min 40→5, max 60→12 (HPA tuning)','RCAs on RPC/signing latency (e.g. token-account lookups)','Aurora / pool-election CPU RCA + mitigations; resource restructure TRD','Logs structuring / cost optimisation TRD (~40% target)','On-call and CRT-linked resolutions','59+ Confluence pages authored (API contracts, runbooks, TRDs, LLDs)'],
+    'c10':['Resolved P0 bugs (Jira, assignee)','Resolved P1 bugs (Jira, exact)','P2 + P3 combined (Jira)'],
+    'c11':['12 spikes assigned to you (Jira)','11 in Spike_Success, 1 cancelled','7 incident RCAs: Auth 422/500, Aurora CPU, scanner-poller panic, signing outage, Solana swap latency, Sprint 80 order failures, Jupiter QuickSwap (+1 TLDR variant page)','Logs optimisation, scanner reliability, GSN v2, CereBRO, Global Futures market session, System Health HUD','EVM network onboarding, network deprecation, Redis cleanup ops']
+  };
+  Object.keys(notes).forEach(id=>{
+    const ch=Chart.getChart(id); if(!ch) return;
+    const p=ch.options.plugins=ch.options.plugins||{};
+    const tt=p.tooltip=p.tooltip||{}; const cb=tt.callbacks=tt.callbacks||{};
+    cb.afterLabel=ctx=>wrap(notes[id][ctx.dataIndex]||'');
+    ch.update();
+  });
+})();
 
 </script>
 </body>
