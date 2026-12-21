@@ -8,7 +8,7 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
   :root {
-    --bg: #0f1117; --surface: #181b25; --card: #1e2230; --border: #2a2f40;
+    --bg: #0f1012; --surface: #181b25; --card: #1e2230; --border: #2a2f40;
     --text: #e1e4ec; --muted: #8b92a8;
     --accent: #6c5ce7; --accent2: #00b894; --accent3: #fdcb6e;
     --accent4: #e17055; --accent5: #74b9ff; --accent6: #a29bfe;
@@ -87,10 +87,10 @@
     <div class="kpi"><div class="v">108K+</div><div class="l">Lines Added</div></div>
     <div class="kpi"><div class="v">16</div><div class="l">Repos</div></div>
     <div class="kpi"><div class="v">200+</div><div class="l">Issues Delivered</div></div>
-    <div class="kpi"><div class="v">44</div><div class="l">Docs</div></div>
+    <div class="kpi"><div class="v">59+</div><div class="l">Docs</div></div>
     <div class="kpi"><div class="v">60+</div><div class="l">Incidents</div></div>
     <div class="kpi"><div class="v">43+</div><div class="l">PRs</div></div>
-    <div class="kpi"><div class="v">3+ yrs</div><div class="l">Feb '23 — Now</div></div>
+    <div class="kpi"><div class="v">3.5+ yrs</div><div class="l">Feb '23 — Now</div></div>
   </div>
 </div>
 
@@ -102,16 +102,16 @@
   <div class="group">
     <div class="group-label">Cost Optimization &amp; Efficiency</div>
     <div class="bullet">Achieved <strong><span class="m">$4k+ reduction in AWS logs costs</span></strong> (Phase 1) by designing structured JSON logging schema with standardized error codes, log-level routing, and context propagation &mdash; adopted by all Go microservices across the platform.</div>
-    <div class="bullet">Revamped the blockchain scanner microservice processor, achieving a <strong><span class="m">10x cost reduction</span></strong> and <strong><span class="m">3x reduction in RPC calls</span></strong> per network by optimizing Kafka consumer batching, PostgreSQL bulk upserts, and Redis caching layers.</div>
+    <div class="bullet">Revamped a blockchain transaction poller and processor-service architecture into a high-throughput event ingestion pipeline with config-driven per-instance isolation (<strong>Go, DynamoDB, MongoDB, Redis, Kafka, SQS</strong>), delivering <span class="m">10x processor cost reduction</span> and <span class="m">3x external API call savings</span> via <strong>Kafka</strong> consumer batching.</div>
     <div class="bullet">Delivered Gas Station Network V2 system with <strong><span class="m">50% reduced service latency</span></strong> (150% of planned SLO target), now at 100% adoption. Built with Go, PostgreSQL, Redis multi-layer caching, and SQS-based async processing.</div>
-    <div class="bullet">Optimized the blockchain interaction layer resources achieving <strong><span class="m">~50% reduction in CPU utilization</span></strong> and memory allocation through connection pooling, goroutine management, and RPC request deduplication based on per-network txn traffic.</div>
+    <div class="bullet">Reduced <strong><span class="m">~50% CPU utilization</span></strong> on the HTTP-RPC service through connection pooling, goroutine optimization, and request coalescing with <strong>OpenTelemetry</strong> distributed tracing.</div>
     <div class="bullet">Reduced provider timeouts in the blockchain interaction layer for <strong>Ethereum JSON-RPC</strong> calls via configurable retry policies with <strong>exponential backoff</strong>; resolved frequent 5xx errors for EVM order execution through <strong>connection pool tuning</strong> and <strong>goroutine lifecycle management</strong>, improving platform SLAs.</div>
   </div>
 
   <div class="group">
     <div class="group-label">Architecture &amp; System Design</div>
     <div class="bullet"><strong>Designed and developed the Gas Station Network V2 system end-to-end autonomously</strong> in Go &mdash; applying factory and strategy patterns, Redis caching with TTL-based invalidation, PostgreSQL for state management, and SQS for async gas estimation &mdash; enabling faster feature delivery and multi-chain coverage.</div>
-    <div class="bullet">Designed scalable event-driven architecture for <strong>Automated System Health HUD</strong> using Redis pub/sub for real-time state, Kafka for event streaming, SQS for notification delivery, and Cron-based health polling. Authored TRDs and data-backed POCs on 4 fronts. Acknowledged by staff engineers.</div>
+    <div class="bullet">Designed scalable event-driven architecture for <strong>Automated System Health HUD</strong> using Redis pub/sub for real-time state, Kafka for event streaming, SQS for notification delivery, and Cron-based health polling, with backend-to-BFF APIs. Authored TRDs and data-backed POCs on 4 fronts. Acknowledged by staff engineers.</div>
     <div class="bullet">Implemented common logger (structured JSON with Logrus) and secret management (AWS Secrets Manager with PII masking) Go libraries across all platform microservices in a <span class="m">2-day window</span>, adopted as org-wide benchmark.</div>
     <div class="bullet">Took full ownership of the admin dashboard microservice (<strong>Node.js/TypeScript, Express</strong>) &mdash; integrated legacy poller + new blockchain scanner REST APIs with request validation middleware, implemented Token Group CRUD with <strong>PostgreSQL</strong> state machine transitions, <strong>Redis</strong>-backed session handling, and audit logging.</div>
   </div>
@@ -124,8 +124,18 @@
     <div class="bullet">Expanded <strong>Solana (SVM)</strong> support on the blockchain scanner microservice (<strong>Go</strong>): <strong>Jupiter/Orca/Radium</strong> swap pair filtering via <strong>Borsh deserialization</strong> of DEX program instructions, Solana instruction decoding via custom Go parsers, zero-error token onboarding with <strong>Token 2022</strong> standard support.</div>
     <div class="bullet">Delivered <strong><span class="m">35 SP app-chain epic</span></strong>: SVM transaction orchestration in the intent resolver microservice, DTN signatures (EIP-712/191), ULL event parsing via Kafka consumers, off-chain intent resolution &mdash; zero reported bugs.</div>
     <div class="bullet">Onboarded <span class="m">6+ DeFi protocols</span> (<strong>UniswapV3</strong> concentrated liquidity, <strong>UniswapV2</strong> pair factory events, QLP farming/staking, <strong>ZKsync</strong> L2 bridge, <strong>Ankr</strong> liquid staking, <strong>Stader</strong> validator delegation), APTOS <strong>Move-based</strong> fungible token standard, and EVM networks with <strong>Solidity</strong> smart contract event indexing via <strong>Kafka</strong> pipelines.</div>
-    <div class="bullet">Designed reusable <strong>Decoder/Encoder module</strong> in the intent resolver microservice (Go) for on-chain and off-chain intents using interface-driven design, preventing code duplication across 3 downstream microservices.</div>
+    <div class="bullet">Delivered a cross-service epic with <strong>zero post-deployment bugs</strong> &mdash; designed reusable serialization/deserialization module in <strong>Go</strong> for interface-driven abstractions, eliminating duplicate logic across 3 downstream services.</div>
     <div class="bullet">Enabled <strong>HyperEVM</strong> (Hyperliquid L1) chain support across blockchain scanner, blockchain interaction layer, DApp integration, and Gas Station Network microservices &mdash; configured <strong>JSON-RPC endpoints</strong>, <strong>chain ID mapping</strong>, <strong>EIP-1559</strong> gas parameters, and <strong>HyperScan REST API</strong> integration for dynamic gas price estimation.</div>
+  </div>
+
+  <div class="group">
+    <div class="group-label">2026: Blockchain and App-Platform, Security &amp; Other Development Experiences</div>
+    <div class="bullet">Executed the security rotation of <strong><span class="m">1,850 web3 wallets</span></strong> (Oct 2026).</div>
+    <div class="bullet">Owned <strong>Robinhood Chain onboarding</strong> across many services and teams, from planning to GTM and post-launch; ensured seamless blockchain onboarding and deprecations with future references for network lifecycle SOPs and reusable <strong>Cursor</strong> skills.</div>
+    <div class="bullet">Built <strong>BFF</strong> to Backend APIs with <strong>per-userID rate limiting</strong> for app-adoption.</div>
+    <div class="bullet">Drove the <strong>secrets-library and External Secrets Operator (ESO) cleanup</strong> across <span class="m">~38 DeFi services</span> in batches of 5 with platform sanity checks; led rollback, staging reproduction and RCA (colliding <code>APP_SECRET_MAPPING</code> keys) after an auth incident.</div>
+    <div class="bullet">Cut <strong>Data-Valkey memory from <span class="m">76% to 36%</span></strong> (PoC, runbook, fix); authored the Kafka consumer-lag and disk RCA; shipped a batch-processing mitigation for <strong>Aurora</strong> load on the price-platform service and escalated with a mitigation plan when metrics showed it was insufficient.</div>
+    <div class="bullet">Built <strong>Agentic DeFi Wallets</strong> (multi-layer agent architecture) for CoinDCX Unleashed '26.</div>
   </div>
 
   <div class="group">
@@ -147,16 +157,16 @@
 
   <div class="group">
     <div class="group-label">Leadership, Mentoring &amp; Documentation</div>
-    <div class="bullet">Authored <strong><span class="m">44 technical documents</span></strong> spanning TRDs, RCAs, API contracts, POCs, Kafka event schemas, and microservice onboarding guides.</div>
+    <div class="bullet">Authored <strong><span class="m">59+ technical documents</span></strong> spanning TRDs, RCAs, API contracts, POCs, Kafka event schemas, and microservice onboarding guides.</div>
     <div class="bullet">Authored/shepherded <strong><span class="m">43+ Pull Requests across 12 repositories</span></strong> spanning Go, Node.js/TypeScript, and Java codebases.</div>
     <div class="bullet">Completed <strong><span class="m">11 technical spikes</span></strong>: Gas Station Network refactoring, blockchain scanner reliability, intent resolver SVM integration, structured logging, Solana pricing, protocol exploration.</div>
-    <div class="bullet">Resolved <strong><span class="m">50 bugs (34 closed)</span></strong> including 12 P0 and 29 P1 issues across microservices built on Go, Node.js, PostgreSQL, Redis, Kafka, and DynamoDB.</div>
+    <div class="bullet">Resolved <strong><span class="m">52 bugs (34 closed)</span></strong> including 11 P0 and 29 P1 issues across microservices built on Go, Node.js, PostgreSQL, Redis, Kafka, and DynamoDB.</div>
     <div class="bullet">Mentored team members on blockchain scanner &amp; Gas Station Network microservices with clean handover documentation, Grafana dashboard setup guides, and Kafka topic schemas.</div>
     <div class="bullet">Led design review calls, organized KT sessions (architecture walkthroughs, <strong>Kafka</strong> topic schemas, <strong>API contract</strong> reviews), and drove cross-functional alignment with QA, Product, and DevOps teams on <strong>CI/CD</strong> deployment pipelines, <strong>Kubernetes</strong> infrastructure, and <strong>Grafana/Datadog</strong> observability setup.</div>
     <div class="bullet">Conducted SDE-3 interviews with <strong><span class="m">100% feedback submitted within 24 hours</span></strong> (against 48-hour SLA).</div>
     <div class="bullet">Maintained <strong><span class="m">93% office attendance (4+ days/week)</span></strong> vs 2-3 expected; delivered <strong><span class="m">9/10 stories on communicated timeline</span></strong>.</div>
     <div class="bullet">Contributed <strong><span class="m">2,940+ commits across 16 repositories</span></strong> (108K+ lines added, 71K removed) spanning Go, Node.js/TypeScript, Java, and Solidity &mdash; backed by PostgreSQL, MongoDB, DynamoDB, Redis, Kafka, SQS/SNS, and Grafana/Datadog observability.</div>
-    <div class="bullet">Progressed from Intern to Senior Software Engineer - 1 in 2.5 years &mdash; demonstrating ownership across the full software lifecycle: architecture design, implementation, testing (<strong>Go</strong> table-driven tests, mock interfaces), deployment (coordinated production rollouts), <strong>Grafana/Datadog</strong> monitoring, and incident response.</div>
+    <div class="bullet">Progressed from Intern to Senior Software Engineer - 1 in under 3 years (Intern &rarr; ASE &rarr; SDE-1 &rarr; SSE-1) &mdash; demonstrating ownership across the full software lifecycle: architecture design, implementation, testing (<strong>Go</strong> table-driven tests, mock interfaces), deployment (coordinated production rollouts), <strong>Grafana/Datadog</strong> monitoring, and incident response.</div>
   </div>
 
   <!-- ═══════════════ CHARTS ═══════════════ -->
@@ -180,15 +190,15 @@ Chart.defaults.color=tc; Chart.defaults.borderColor=gc; Chart.defaults.font.fami
 
 
 
-new Chart(document.getElementById('c5'),{type:'bar',data:{labels:['RPC Calls\nReduction','Processor\nCost Red.','Latency\nReduction','CPU\nReduction','AWS Logs\nSaved ($K)','CRT Tickets\nResolved','Technical\nDocs'],datasets:[{data:[3,10,50,50,4,18,44],backgroundColor:[C.a5,C.a2,C.a,C.t,C.a3,C.a4,C.a6],borderRadius:6}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return ctx.raw+['x','x','%','%','K+','',''][ctx.dataIndex]}}}},scales:{y:{grid:{color:gc}}}}});
+new Chart(document.getElementById('c5'),{type:'bar',data:{labels:['RPC Calls\nReduction','Processor\nCost Red.','Latency\nReduction','CPU\nReduction','AWS Logs\nSaved ($K)','CRT Tickets\nResolved','Technical\nDocs'],datasets:[{data:[3,10,50,50,4,18,59],backgroundColor:[C.a5,C.a2,C.a,C.t,C.a3,C.a4,C.a6],borderRadius:6}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:function(ctx){return ctx.raw+['x','x','%','%','K+','',''][ctx.dataIndex]}}}},scales:{y:{grid:{color:gc}}}}});
 
 
-new Chart(document.getElementById('c7'),{type:'line',data:{labels:["Feb '23","Jun '23","Oct '23","Apr '24","Oct '24","Apr '25","Oct '25","Apr '26"],datasets:[{label:'Level',data:[1,2,2,2,2,3,3,3],borderColor:C.a,backgroundColor:C.a,stepped:true,fill:false,pointRadius:6,pointBackgroundColor:[C.a3,C.a2,C.a2,C.a2,C.a2,C.a,C.a,C.a]}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>['','Intern','SDE','SSE-1'][ctx.raw]||''}}},scales:{y:{min:0,max:4,ticks:{stepSize:1,callback:v=>['','Intern','SDE','SSE-1',''][v]||''},grid:{color:gc}},x:{grid:{color:gc}}}}});
+new Chart(document.getElementById('c7'),{type:'line',data:{labels:["Feb '23","Jun '23","Oct '23","Apr '24","Oct '24","Apr '25","Oct '25","Apr '26","Oct '26"],datasets:[{label:'Level',data:[1,2,2,3,3,3,4,4,4],borderColor:C.a,backgroundColor:C.a,stepped:true,fill:false,pointRadius:6,pointBackgroundColor:[C.a3,C.a2,C.a2,C.a5,C.a5,C.a5,C.a,C.a,C.a]}]},options:{plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>['','Intern','ASE','SDE-1','SSE-1'][ctx.raw]||''}}},scales:{y:{min:0,max:5,ticks:{stepSize:1,callback:v=>['','Intern','ASE','SDE-1','SSE-1',''][v]||''},grid:{color:gc}},x:{grid:{color:gc}}}}});
 
 
 new Chart(document.getElementById('c9'),{type:'bar',data:{labels:['2023','2024','2025','2026 (YTD)'],datasets:[{label:'Stories/Tasks',data:[6,16,21,7],backgroundColor:C.a5,borderRadius:4},{label:'Bugs',data:[6,11,33,0],backgroundColor:C.a4,borderRadius:4},{label:'Spikes',data:[3,2,6,1],backgroundColor:C.a3,borderRadius:4}]},options:{plugins:{legend:{position:'bottom',labels:{boxWidth:12}}},scales:{x:{stacked:true},y:{stacked:true,grid:{color:gc}}}}});
 
-new Chart(document.getElementById('c10'),{type:'doughnut',data:{labels:['P0 (12)','P1 (29)','P2 (6)','P3 (3)'],datasets:[{data:[12,29,6,3],backgroundColor:[C.a4,C.a3,C.a5,C.a2],borderWidth:0}]},options:{plugins:{legend:{position:'right',labels:{boxWidth:12,padding:8}}},cutout:'55%'}});
+new Chart(document.getElementById('c10'),{type:'doughnut',data:{labels:['P0 (11)','P1 (29)','P2/P3 (12)'],datasets:[{data:[11,29,12],backgroundColor:[C.a4,C.a3,C.a5],borderWidth:0}]},options:{plugins:{legend:{position:'right',labels:{boxWidth:12,padding:8}}},cutout:'55%'}});
 
 new Chart(document.getElementById('c11'),{type:'bar',data:{labels:['Spikes\nCompleted','Spikes\nSuccessful','RCAs\nAuthored','TRDs\nAuthored','SOPs\nWritten'],datasets:[{data:[12,11,7,6,3],backgroundColor:[C.a5,C.a2,C.a4,C.a,C.a3],borderRadius:6}]},options:{plugins:{legend:{display:false}},scales:{y:{grid:{color:gc},ticks:{stepSize:2}},x:{grid:{display:false}}}}});
 
